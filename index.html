@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doraemon World - Premium Fan Website</title>
+  <meta name="description" content="A premium, magical website dedicated to Doraemon - the beloved robotic cat from the 22nd century." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue: #00a0e6;
+      --cyan: #00e5ff;
+      --dark: #000d1a;
+      --darker: #001025;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #000d1a 0%, #001a3d 30%, #000a2e 60%, #000d1a 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,160,230,0.5); border-radius: 3px; }
+
+    /* ===== PARTICLE CANVAS ===== */
+    #particle-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== GLASS EFFECTS ===== */
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    .glass-strong {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    .glass-card {
+      background: rgba(0,160,230,0.07);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(0,160,230,0.2);
+      box-shadow: 0 8px 32px rgba(0,100,200,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      background: rgba(0,160,230,0.14);
+      border-color: rgba(0,160,230,0.4);
+      box-shadow: 0 16px 48px rgba(0,100,200,0.35), inset 0 1px 0 rgba(255,255,255,0.18);
+      transform: translateY(-4px);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      33% { transform: translateY(-15px) rotate(2deg); }
+      66% { transform: translateY(-8px) rotate(-2deg); }
+    }
+    @keyframes floatSlow {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes pulseGlow {
+      0%,100% { box-shadow: 0 0 20px rgba(0,160,230,0.5), 0 0 40px rgba(0,160,230,0.3); }
+      50% { box-shadow: 0 0 40px rgba(0,160,230,0.9), 0 0 80px rgba(0,160,230,0.5); }
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes twinkle {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.3; transform:scale(0.8); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes bounceGentle {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes typing {
+      from { border-right-color: #00e5ff; }
+      to { border-right-color: transparent; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity:0; transform:translateY(30px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeSlideLeft {
+      from { opacity:0; transform:translateX(-40px); }
+      to { opacity:1; transform:translateX(0); }
+    }
+    @keyframes fadeSlideRight {
+      from { opacity:0; transform:translateX(40px); }
+      to { opacity:1; transform:translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity:0; transform:scale(0.8); }
+      to { opacity:1; transform:scale(1); }
+    }
+    @keyframes ripple {
+      0% { transform:scale(0); opacity:1; }
+      100% { transform:scale(4); opacity:0; }
+    }
+    @keyframes orbitStar {
+      from { transform: rotate(0deg) translate(120px) rotate(0deg); }
+      to { transform: rotate(360deg) translate(120px) rotate(-360deg); }
+    }
+    @keyframes powerBar {
+      from { width: 0%; }
+    }
+
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+    .animate-rotate-slow { animation: rotateSlow 20s linear infinite; }
+    .animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+    .animate-bounce-gentle { animation: bounceGentle 2s ease-in-out infinite; }
+
+    /* ===== GRADIENT TEXT ===== */
+    .gradient-text {
+      background: linear-gradient(135deg, #00e5ff, #40a9ff, #00c8ff, #74d7ff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 5s ease infinite;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      background: linear-gradient(135deg, #00a0e6, #0060c0);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 20px rgba(0,160,230,0.4);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #00c4ff, #0080e0);
+      box-shadow: 0 8px 30px rgba(0,160,230,0.6);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(0,160,230,0.4);
+      color: #00e5ff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(0,160,230,0.7);
+      transform: translateY(-2px);
+    }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: all 0.4s ease;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #navbar.scrolled {
+      background: rgba(0,15,45,0.75);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-bottom: 1px solid rgba(0,160,230,0.18);
+      padding: 12px 40px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-logo-circle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00a0e6, #0047b3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    .nav-logo-text {
+      font-size: 20px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00e5ff, #40a9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      padding: 8px 16px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      transition: all 0.3s ease;
+    }
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+    }
+    .nav-cta {
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      #navbar { padding: 12px 20px; }
+    }
+
+    /* ===== SECTION DIVIDER ===== */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,160,230,0.5), transparent);
+      margin: 0;
+    }
+
+    /* ===== HERO SECTION ===== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      z-index: 10;
+      overflow: hidden;
+    }
+    .hero-orb-1 {
+      position: absolute;
+      width: 600px; height: 600px;
+      top: 5%; left: -15%;
+      background: radial-gradient(circle, rgba(0,160,230,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: floatSlow 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-orb-2 {
+      position: absolute;
+      width: 500px; height: 500px;
+      top: 25%; right: -15%;
+      background: radial-gradient(circle, rgba(0,80,200,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+      animation-delay: 2s;
+      pointer-events: none;
+    }
+    .hero-content { max-width: 800px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      margin-bottom: 32px;
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #00e5ff;
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    .hero-badge-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #00e5ff;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .doraemon-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 32px;
+    }
+    .doraemon-orbit-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 300px; height: 300px;
+      margin: -150px 0 0 -150px;
+      border: 2px dashed rgba(0,160,230,0.3);
+      border-radius: 50%;
+      animation: rotateSlow 20s linear infinite;
+    }
+    .doraemon-glow-bg {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 340px; height: 340px;
+      margin: -170px 0 0 -170px;
+      background: radial-gradient(circle, rgba(0,160,230,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-size: clamp(48px, 10vw, 96px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero-title .line1 {
+      background: linear-gradient(135deg, #00e5ff, #40a9ff, #00c8ff, #74d7ff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 5s ease infinite;
+      filter: drop-shadow(0 0 20px rgba(0,200,255,0.7));
+    }
+    .hero-title .line2 {
+      color: #fff;
+      text-shadow: 0 0 30px rgba(0,200,255,0.4);
+    }
+    .typing-container {
+      font-size: clamp(16px, 3vw, 22px);
+      color: #a0e4ff;
+      margin-bottom: 40px;
+      min-height: 32px;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: #00e5ff;
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      animation: typing 0.8s step-end infinite alternate;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    .hero-btn {
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 16px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 400px;
+      margin: 0 auto 40px;
+    }
+    .hero-stat {
+      padding: 16px 12px;
+      border-radius: 16px;
+    }
+    .hero-stat-value { font-size: 24px; font-weight: 900; color: #00e5ff; }
+    .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    .scroll-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounceGentle 2s ease-in-out infinite;
+    }
+    .scroll-indicator span { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 4px; text-transform: uppercase; }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, #00e5ff, transparent); }
+
+    /* ===== FLOATING EMOJIS ===== */
+    .float-emoji {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 0 8px rgba(0,200,255,0.5));
+    }
+
+    /* ===== SECTIONS ===== */
+    section { position: relative; z-index: 10; padding: 96px 24px; }
+    .section-inner { max-width: 1152px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #00e5ff;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      color: #fff;
+      margin: 8px 0 16px;
+      line-height: 1.2;
+    }
+    .section-desc { font-size: 17px; color: rgba(255,255,255,0.55); max-width: 520px; margin: 0 auto; }
+
+    /* ===== ABOUT ===== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-visual { display: flex; justify-content: center; }
+    .about-orbital {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px dashed rgba(0,160,230,0.3);
+      animation: rotateSlow 20s linear infinite;
+    }
+    .about-glow-ring {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,160,230,0.18) 0%, transparent 70%);
+    }
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    .feature-card { padding: 16px; border-radius: 16px; }
+    .feature-icon { font-size: 24px; margin-bottom: 8px; }
+    .feature-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .feature-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+    .about-text-box { border-radius: 24px; padding: 32px; margin-bottom: 20px; }
+    .about-text-box h3 { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+    .about-text-box p { color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 12px; }
+
+    /* ===== GADGETS ===== */
+    .gadgets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 1024px) { .gadgets-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .gadgets-grid { grid-template-columns: 1fr; } }
+    .gadget-card { border-radius: 24px; padding: 24px; cursor: pointer; position: relative; overflow: hidden; }
+    .gadget-icon-box {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin-bottom: 16px;
+      transition: transform 0.3s ease;
+    }
+    .gadget-card:hover .gadget-icon-box { transform: scale(1.1); }
+    .gadget-name { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+    .gadget-name-jp { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 10px; }
+    .gadget-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 16px; }
+    .power-label { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+    .power-track { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .power-bar { height: 100%; border-radius: 3px; }
+    .gadget-dot { position: absolute; top: 16px; right: 16px; width: 8px; height: 8px; border-radius: 50%; background: #00e5ff; animation: pulseGlow 2s ease-in-out infinite; }
+
+    /* ===== FRIENDS ===== */
+    .friends-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 600px) { .friends-grid { grid-template-columns: 1fr; } }
+    .friend-card { border-radius: 24px; padding: 24px; display: flex; gap: 20px; align-items: flex-start; cursor: pointer; }
+    .friend-avatar {
+      width: 80px; height: 80px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .friend-card:hover .friend-avatar { transform: scale(1.1); }
+    .friend-info { flex: 1; }
+    .friend-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
+    .friend-name { font-size: 18px; font-weight: 700; }
+    .friend-name-jp { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
+    .friend-role {
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .friend-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 12px; }
+    .traits { display: flex; flex-wrap: wrap; gap: 8px; }
+    .trait { padding: 4px 10px; border-radius: 50px; font-size: 11px; color: rgba(255,255,255,0.65); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+
+    /* ===== GALLERY ===== */
+    .gallery-filters { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+    .filter-btn.active { border: none; }
+    .filter-btn.inactive {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.6);
+    }
+    .filter-btn.inactive:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 1024px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .gallery-card { border-radius: 24px; overflow: hidden; cursor: pointer; }
+    .gallery-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-emoji {
+      font-size: 72px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.5s ease;
+    }
+    .gallery-card:hover .gallery-emoji { transform: scale(1.25); }
+    .gallery-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+    .gallery-card:hover .gallery-shimmer { transform: translateX(100%); }
+    .gallery-info { padding: 20px; }
+    .gallery-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .gallery-desc { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 12px; line-height: 1.6; }
+    .gallery-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gallery-tag { padding: 4px 12px; border-radius: 50px; font-size: 11px; color: #00e5ff; background: rgba(0,160,230,0.1); border: 1px solid rgba(0,160,230,0.2); }
+
+    /* ===== CONTACT ===== */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info-box { border-radius: 24px; padding: 32px; margin-bottom: 24px; }
+    .contact-info-box h3 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+    .contact-item { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .contact-icon-box { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .contact-item-label { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-item-value { font-size: 15px; font-weight: 500; }
+    .social-links { display: flex; gap: 12px; }
+    .social-btn { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; border: none; transition: transform 0.2s ease; }
+    .social-btn:hover { transform: scale(1.15); }
+    .contact-form { border-radius: 24px; padding: 32px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: rgba(0,200,255,0.4);
+      box-shadow: 0 0 0 3px rgba(0,200,255,0.08);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-textarea { resize: none; height: 120px; }
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      border: none;
+    }
+    .form-success { text-align: center; padding: 48px 32px; border-radius: 24px; }
+    .form-success-icon { font-size: 64px; margin-bottom: 16px; }
+    .form-success h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .form-success p { color: rgba(255,255,255,0.55); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 10;
+      background: rgba(0,15,40,0.85);
+      backdrop-filter: blur(24px);
+      border-top: 1px solid rgba(0,160,230,0.15);
+      padding: 64px 24px;
+    }
+    .footer-inner { max-width: 1152px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 48px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .footer-brand-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, #00a0e6, #0047b3);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; color: #fff;
+      box-shadow: 0 0 20px rgba(0,160,230,0.5);
+    }
+    .footer-brand-name {
+      font-size: 20px; font-weight: 900;
+      background: linear-gradient(135deg, #00e5ff, #40a9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.8; }
+    .footer-col-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+    .footer-link { display: block; font-size: 14px; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 8px; cursor: pointer; transition: color 0.2s ease; }
+    .footer-link:hover { color: #00e5ff; }
+    .footer-fact { display: flex; gap: 8px; margin-bottom: 12px; }
+    .footer-fact-dot { color: #00e5ff; flex-shrink: 0; margin-top: 2px; }
+    .footer-fact-text { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+    .footer-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(0,160,230,0.4), transparent); margin-bottom: 40px; }
+
+    /* ===== DEVELOPER CREDIT ===== */
+    .dev-credit-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .dev-stars { display: flex; gap: 16px; color: rgba(255,255,255,0.25); font-size: 14px; }
+    .dev-box {
+      position: relative;
+      padding: 24px 48px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(0,200,255,0.3);
+      box-shadow: 0 0 40px rgba(0,160,230,0.25), 0 0 80px rgba(0,160,230,0.1), inset 0 1px 0 rgba(255,255,255,0.12);
+      text-align: center;
+    }
+    .dev-box-corner { position: absolute; font-size: 11px; color: #00e5ff; animation: twinkle 2s ease-in-out infinite; }
+    .dev-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
+    .dev-credit-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: 700;
+    }
+    .dev-code {
+      font-family: 'Courier New', monospace;
+      color: #00d4ff;
+      text-shadow: 0 0 12px rgba(0,212,255,0.7);
+    }
+    .dev-love { color: #ff6b6b; animation: pulseGlow 1.5s ease-in-out infinite; }
+    .dev-care { color: #00e5ff; text-shadow: 0 0 10px rgba(0,200,255,0.7); }
+    .dev-name {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #00e5ff, #40a9ff, #00d2ff, #74d7ff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease infinite;
+      filter: drop-shadow(0 0 8px rgba(0,200,255,0.6));
+    }
+    .copyright { font-size: 12px; color: rgba(255,255,255,0.2); text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="scrollTo('hero')">
+    <div class="nav-logo-circle">D</div>
+    <span class="nav-logo-text">Doraemon World</span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo('hero')">Home</a></li>
+    <li><a onclick="scrollTo('about')">About</a></li>
+    <li><a onclick="scrollTo('gadgets')">Gadgets</a></li>
+    <li><a onclick="scrollTo('friends')">Friends</a></li>
+    <li><a onclick="scrollTo('gallery')">Gallery</a></li>
+  </ul>
+  <button class="btn-primary nav-cta" onclick="scrollTo('contact')">Contact</button>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="hero">
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+
+  <!-- Floating emojis -->
+  <div class="float-emoji animate-float" style="top:15%;left:6%;font-size:28px;animation-delay:0s">⭐</div>
+  <div class="float-emoji animate-float" style="top:22%;right:8%;font-size:32px;animation-delay:1s">🔔</div>
+  <div class="float-emoji animate-float" style="top:62%;left:4%;font-size:22px;animation-delay:2s">🌟</div>
+  <div class="float-emoji animate-float" style="top:70%;right:6%;font-size:26px;animation-delay:0.5s">✨</div>
+  <div class="float-emoji animate-float" style="top:40%;left:2%;font-size:20px;animation-delay:1.5s">💫</div>
+  <div class="float-emoji animate-float" style="top:82%;right:14%;font-size:20px;animation-delay:2.5s">🌀</div>
+  <div class="float-emoji animate-float" style="top:10%;right:22%;font-size:18px;animation-delay:3s">⭐</div>
+  <div class="float-emoji animate-float" style="top:52%;right:2%;font-size:26px;animation-delay:0.8s">💙</div>
+
+  <div class="hero-content">
+    <!-- Badge -->
+    <div class="hero-badge glass">
+      <div class="hero-badge-dot"></div>
+      <span class="hero-badge-text">Welcome to Doraemon World</span>
+      <div class="hero-badge-dot"></div>
+    </div>
+
+    <!-- Doraemon SVG -->
+    <div class="doraemon-wrapper">
+      <div class="doraemon-glow-bg"></div>
+      <div class="doraemon-orbit-ring"></div>
+      <div class="animate-float" style="display:inline-block">
+        <svg viewBox="0 0 200 220" width="220" height="220" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 24px rgba(0,160,230,0.7))">
+          <defs>
+            <radialGradient id="hbg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#00c8ff"/><stop offset="60%" stop-color="#00a0e6"/><stop offset="100%" stop-color="#0060c0"/></radialGradient>
+            <radialGradient id="hfg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f0f0f0"/></radialGradient>
+            <radialGradient id="hng" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#ff6666"/><stop offset="100%" stop-color="#cc0000"/></radialGradient>
+            <radialGradient id="heg" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eeeeee"/></radialGradient>
+            <radialGradient id="hbll" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffee00"/><stop offset="100%" stop-color="#cc8800"/></radialGradient>
+            <linearGradient id="hcol" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cc0000"/><stop offset="50%" stop-color="#ff3333"/><stop offset="100%" stop-color="#cc0000"/></linearGradient>
+          </defs>
+          <!-- Body -->
+          <ellipse cx="100" cy="155" rx="65" ry="55" fill="url(#hbg)"/>
+          <!-- Head -->
+          <circle cx="100" cy="90" r="70" fill="url(#hbg)"/>
+          <!-- White face -->
+          <ellipse cx="100" cy="100" rx="52" ry="47" fill="url(#hfg)"/>
+          <!-- Eyes white -->
+          <ellipse cx="78" cy="78" rx="16" ry="19" fill="url(#heg)" stroke="#ddd" stroke-width="0.5"/>
+          <ellipse cx="122" cy="78" rx="16" ry="19" fill="url(#heg)" stroke="#ddd" stroke-width="0.5"/>
+          <!-- Eye pupils -->
+          <circle cx="82" cy="84" r="9" fill="#1a1a2e"/>
+          <circle cx="118" cy="84" r="9" fill="#1a1a2e"/>
+          <!-- Eye shine -->
+          <circle cx="79" cy="80" r="4" fill="white" opacity="0.9"/>
+          <circle cx="115" cy="80" r="4" fill="white" opacity="0.9"/>
+          <circle cx="83" cy="77" r="2" fill="white" opacity="0.6"/>
+          <circle cx="119" cy="77" r="2" fill="white" opacity="0.6"/>
+          <!-- Nose -->
+          <ellipse cx="100" cy="100" rx="9" ry="8" fill="url(#hng)"/>
+          <ellipse cx="97" cy="98" rx="3" ry="2.5" fill="white" opacity="0.4"/>
+          <!-- Mouth line -->
+          <line x1="100" y1="108" x2="100" y2="122" stroke="#555" stroke-width="1.5"/>
+          <!-- Smile -->
+          <path d="M 72 122 Q 100 142 128 122" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+          <!-- Whiskers left -->
+          <line x1="20" y1="108" x2="80" y2="112" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          <line x1="18" y1="118" x2="78" y2="118" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          <line x1="20" y1="128" x2="80" y2="124" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          <!-- Whiskers right -->
+          <line x1="180" y1="108" x2="120" y2="112" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          <line x1="182" y1="118" x2="122" y2="118" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          <line x1="180" y1="128" x2="120" y2="124" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          <!-- Ears -->
+          <circle cx="40" cy="40" r="22" fill="url(#hbg)"/>
+          <circle cx="160" cy="40" r="22" fill="url(#hbg)"/>
+          <circle cx="40" cy="40" r="14" fill="#cc3300" opacity="0.1"/>
+          <circle cx="160" cy="40" r="14" fill="#cc3300" opacity="0.1"/>
+          <!-- Collar -->
+          <rect x="44" y="148" width="112" height="14" rx="7" fill="url(#hcol)"/>
+          <rect x="44" y="148" width="112" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+          <!-- Bell -->
+          <circle cx="100" cy="158" r="11" fill="url(#hbll)"/>
+          <circle cx="96" cy="155" r="4" fill="white" opacity="0.5"/>
+          <circle cx="100" cy="158" r="3" fill="#885500"/>
+          <line x1="100" y1="148" x2="100" y2="152" stroke="#885500" stroke-width="1.5"/>
+          <!-- Belly -->
+          <ellipse cx="100" cy="175" rx="45" ry="35" fill="url(#hfg)" opacity="0.95"/>
+          <!-- Pocket -->
+          <ellipse cx="100" cy="175" rx="30" ry="22" fill="none" stroke="rgba(0,120,200,0.4)" stroke-width="2"/>
+          <!-- Feet -->
+          <ellipse cx="72" cy="208" rx="28" ry="12" fill="url(#hfg)"/>
+          <ellipse cx="128" cy="208" rx="28" ry="12" fill="url(#hfg)"/>
+          <!-- Arms -->
+          <ellipse cx="38" cy="178" rx="18" ry="12" fill="url(#hbg)" transform="rotate(-20 38 178)"/>
+          <ellipse cx="162" cy="178" rx="18" ry="12" fill="url(#hbg)" transform="rotate(20 162 178)"/>
+          <!-- Hands -->
+          <circle cx="30" cy="185" r="12" fill="url(#hfg)"/>
+          <circle cx="170" cy="185" r="12" fill="url(#hfg)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h1 class="hero-title">
+      <span class="line1">Doraemon</span><br>
+      <span class="line2">Universe</span>
+    </h1>
+
+    <!-- Typing text -->
+    <div class="typing-container">
+      <span id="typing-text"></span><span class="typing-cursor"></span>
+    </div>
+
+    <!-- Buttons -->
+    <div class="hero-buttons">
+      <button class="hero-btn btn-primary" onclick="scrollTo('about')">Explore World</button>
+      <button class="hero-btn btn-outline" onclick="scrollTo('gadgets')">View Gadgets</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="hero-stats">
+      <div class="hero-stat glass-card">
+        <div class="hero-stat-value">1000+</div>
+        <div class="hero-stat-label">Gadgets</div>
+      </div>
+      <div class="hero-stat glass-card">
+        <div class="hero-stat-value">50+</div>
+        <div class="hero-stat-label">Episodes</div>
+      </div>
+      <div class="hero-stat glass-card">
+        <div class="hero-stat-value">1969</div>
+        <div class="hero-stat-label">Since</div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">About</div>
+      <h2 class="section-title">Who is <span class="gradient-text">Doraemon?</span></h2>
+      <p class="section-desc">A beloved robotic cat from the future, bringing joy and wonder to generations of fans worldwide.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-orbital">
+          <div class="about-glow-ring" style="width:380px;height:380px;margin:-190px 0 0 -190px;position:absolute;top:50%;left:50%;"></div>
+          <div class="about-ring" style="width:320px;height:320px;position:absolute;top:50%;left:50%;margin:-160px 0 0 -160px;"></div>
+          <div class="animate-float" style="display:inline-block">
+            <svg viewBox="0 0 200 220" width="260" height="260" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 24px rgba(0,160,230,0.7))">
+              <use href="#doraemon-body"/>
+              <defs>
+                <radialGradient id="abg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#00c8ff"/><stop offset="60%" stop-color="#00a0e6"/><stop offset="100%" stop-color="#0060c0"/></radialGradient>
+                <radialGradient id="afg" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f0f0f0"/></radialGradient>
+                <radialGradient id="ang" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#ff6666"/><stop offset="100%" stop-color="#cc0000"/></radialGradient>
+                <radialGradient id="abll" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffee00"/><stop offset="100%" stop-color="#cc8800"/></radialGradient>
+                <linearGradient id="acol" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cc0000"/><stop offset="50%" stop-color="#ff3333"/><stop offset="100%" stop-color="#cc0000"/></linearGradient>
+              </defs>
+              <ellipse cx="100" cy="155" rx="65" ry="55" fill="url(#abg)"/>
+              <circle cx="100" cy="90" r="70" fill="url(#abg)"/>
+              <ellipse cx="100" cy="100" rx="52" ry="47" fill="url(#afg)"/>
+              <ellipse cx="78" cy="78" rx="16" ry="19" fill="white" stroke="#ddd" stroke-width="0.5"/>
+              <ellipse cx="122" cy="78" rx="16" ry="19" fill="white" stroke="#ddd" stroke-width="0.5"/>
+              <circle cx="82" cy="84" r="9" fill="#1a1a2e"/>
+              <circle cx="118" cy="84" r="9" fill="#1a1a2e"/>
+              <circle cx="79" cy="80" r="4" fill="white" opacity="0.9"/>
+              <circle cx="115" cy="80" r="4" fill="white" opacity="0.9"/>
+              <ellipse cx="100" cy="100" rx="9" ry="8" fill="url(#ang)"/>
+              <line x1="100" y1="108" x2="100" y2="122" stroke="#555" stroke-width="1.5"/>
+              <path d="M 72 122 Q 100 142 128 122" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+              <line x1="20" y1="108" x2="80" y2="112" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+              <line x1="18" y1="118" x2="78" y2="118" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+              <line x1="180" y1="108" x2="120" y2="112" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+              <line x1="182" y1="118" x2="122" y2="118" stroke="#666" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+              <circle cx="40" cy="40" r="22" fill="url(#abg)"/>
+              <circle cx="160" cy="40" r="22" fill="url(#abg)"/>
+              <rect x="44" y="148" width="112" height="14" rx="7" fill="url(#acol)"/>
+              <rect x="44" y="148" width="112" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+              <circle cx="100" cy="158" r="11" fill="url(#abll)"/>
+              <circle cx="96" cy="155" r="4" fill="white" opacity="0.5"/>
+              <circle cx="100" cy="158" r="3" fill="#885500"/>
+              <ellipse cx="100" cy="175" rx="45" ry="35" fill="url(#afg)" opacity="0.95"/>
+              <ellipse cx="100" cy="175" rx="30" ry="22" fill="none" stroke="rgba(0,120,200,0.4)" stroke-width="2"/>
+              <ellipse cx="72" cy="208" rx="28" ry="12" fill="url(#afg)"/>
+              <ellipse cx="128" cy="208" rx="28" ry="12" fill="url(#afg)"/>
+              <ellipse cx="38" cy="178" rx="18" ry="12" fill="url(#abg)" transform="rotate(-20 38 178)"/>
+              <ellipse cx="162" cy="178" rx="18" ry="12" fill="url(#abg)" transform="rotate(20 162 178)"/>
+              <circle cx="30" cy="185" r="12" fill="url(#afg)"/>
+              <circle cx="170" cy="185" r="12" fill="url(#afg)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="about-text-box glass-strong">
+          <h3>The Blue Robot Cat 🐱</h3>
+          <p>Doraemon (ドラえもん) is a fictional robotic cat created by manga artists Hiroshi Fujimoto and Motoo Abiko. First appearing in 1969, Doraemon was sent back in time from the 22nd century to help a young boy named Nobita Nobi.</p>
+          <p>With his magical four-dimensional pocket, Doraemon can produce incredible futuristic gadgets that make impossible things possible — from the iconic Anywhere Door to the Small Light and Take-copter.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card glass-card"><div class="feature-icon">🤖</div><div class="feature-title">Robotic Cat</div><div class="feature-desc">Sent from the 22nd century to help Nobita Nobi on his journey.</div></div>
+          <div class="feature-card glass-card"><div class="feature-icon">🎒</div><div class="feature-title">4D Pocket</div><div class="feature-desc">His magical pocket contains hundreds of futuristic gadgets.</div></div>
+          <div class="feature-card glass-card"><div class="feature-icon">💙</div><div class="feature-title">True Friendship</div><div class="feature-desc">He teaches us about loyalty and the power of true friendship.</div></div>
+          <div class="feature-card glass-card"><div class="feature-icon">🌍</div><div class="feature-title">Loved Worldwide</div><div class="feature-desc">Beloved in over 40 countries, translated into many languages.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- GADGETS SECTION -->
+<section id="gadgets">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">4D Pocket</div>
+      <h2 class="section-title">Magical <span class="gradient-text">Gadgets</span></h2>
+      <p class="section-desc">From his magical four-dimensional pocket, Doraemon produces incredible gadgets from the 22nd century.</p>
+    </div>
+    <div class="gadgets-grid" id="gadgets-grid"></div>
+    <div style="text-align:center;margin-top:40px">
+      <div class="glass-card" style="display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:50px">
+        <span style="font-size:22px">🎒</span>
+        <span style="font-size:14px;color:rgba(255,255,255,0.65)">Doraemon's pocket contains <strong style="color:#00e5ff">4,500+</strong> different gadgets!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FRIENDS SECTION -->
+<section id="friends">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Characters</div>
+      <h2 class="section-title">Meet the <span class="gradient-text">Friends</span></h2>
+      <p class="section-desc">Every great adventure needs amazing companions. These are the beloved characters who make Doraemon's world magical.</p>
+    </div>
+    <div class="friends-grid" id="friends-grid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- GALLERY SECTION -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Adventures</div>
+      <h2 class="section-title">World of <span class="gradient-text">Wonders</span></h2>
+      <p class="section-desc">Every episode is a new adventure. Explore the magical moments from Doraemon's incredible journey.</p>
+    </div>
+    <div class="gallery-filters">
+      <button class="filter-btn active btn-primary" onclick="filterGallery('All', this)">All</button>
+      <button class="filter-btn inactive" onclick="filterGallery('Adventure', this)">Adventure</button>
+      <button class="filter-btn inactive" onclick="filterGallery('Magic', this)">Magic</button>
+      <button class="filter-btn inactive" onclick="filterGallery('Science', this)">Science</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Contact</div>
+      <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
+      <p class="section-desc">Have questions or want to share your favorite Doraemon memory? We'd love to hear from you!</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-box glass-strong">
+          <h3>Let's Connect! 🌟</h3>
+          <div class="contact-item">
+            <div class="contact-icon-box glass">📧</div>
+            <div><div class="contact-item-label">Email</div><div class="contact-item-value">hello@doraemon.world</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box glass">📍</div>
+            <div><div class="contact-item-label">Location</div><div class="contact-item-value">Anywhere Door Away!</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box glass">⏰</div>
+            <div><div class="contact-item-label">Available</div><div class="contact-item-value">From the 22nd Century</div></div>
+          </div>
+        </div>
+        <div class="social-links">
+          <button class="social-btn glass-card">🐦</button>
+          <button class="social-btn glass-card">📘</button>
+          <button class="social-btn glass-card">📸</button>
+          <button class="social-btn glass-card">▶️</button>
+        </div>
+      </div>
+      <div id="contact-form-wrapper">
+        <form class="contact-form glass-strong" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="Nobita Nobi" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="nobita@doraemon.world" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Share your favorite Doraemon gadget wish..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit btn-primary">Send Message 🚀</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:400px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,200,255,0.7),transparent)"></div>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-brand-circle">D</div>
+          <span class="footer-brand-name">Doraemon World</span>
+        </div>
+        <p class="footer-desc">A premium fan tribute to the beloved robotic cat from the 22nd century. Celebrating decades of magic, friendship, and adventure.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <a class="footer-link" onclick="scrollTo('hero')">→ Home</a>
+        <a class="footer-link" onclick="scrollTo('about')">→ About</a>
+        <a class="footer-link" onclick="scrollTo('gadgets')">→ Gadgets</a>
+        <a class="footer-link" onclick="scrollTo('friends')">→ Friends</a>
+        <a class="footer-link" onclick="scrollTo('gallery')">→ Gallery</a>
+        <a class="footer-link" onclick="scrollTo('contact')">→ Contact</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Did You Know?</div>
+        <div class="footer-fact"><span class="footer-fact-dot">•</span><span class="footer-fact-text">Doraemon was born on September 3, 2112</span></div>
+        <div class="footer-fact"><span class="footer-fact-dot">•</span><span class="footer-fact-text">He is afraid of mice despite being a cat</span></div>
+        <div class="footer-fact"><span class="footer-fact-dot">•</span><span class="footer-fact-text">His original color was yellow, not blue</span></div>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <!-- DEVELOPER CREDIT -->
+    <div class="dev-credit-wrap">
+      <div class="dev-stars">
+        <span class="animate-twinkle" style="animation-delay:0s">✦</span>
+        <span class="animate-twinkle" style="animation-delay:0.3s">✧</span>
+        <span class="animate-twinkle" style="animation-delay:0.6s">★</span>
+        <span class="animate-twinkle" style="animation-delay:0.9s">✧</span>
+        <span class="animate-twinkle" style="animation-delay:1.2s">✦</span>
+      </div>
+
+      <div class="dev-box">
+        <span class="dev-box-corner" style="top:12px;left:16px">✦</span>
+        <span class="dev-box-corner" style="top:12px;right:16px;animation-delay:0.5s">✦</span>
+        <span class="dev-box-corner" style="bottom:12px;left:16px;animation-delay:1s">✦</span>
+        <span class="dev-box-corner" style="bottom:12px;right:16px;animation-delay:1.5s">✦</span>
+        <div class="dev-label">Crafted with passion</div>
+        <div class="dev-credit-text">
+          <span class="dev-code">&lt;/&gt;</span>
+          <span style="color:#fff">DEVELOPED WITH</span>
+          <span class="dev-love">LOVE</span>
+          <span style="color:#fff">&amp;</span>
+          <span class="dev-care">CARE</span>
+          <span style="color:#fff">BY</span>
+          <span class="dev-name">T4S1N</span>
+        </div>
+      </div>
+
+      <p class="copyright">© 2024 Doraemon World — Fan Tribute Website. Doraemon is property of Fujiko-Pro / Shogakukan.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== SCROLL HELPER =====
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ===== TYPING ANIMATION =====
+const typingStrings = [
+  "Exploring the Future with Gadgets!",
+  "Bringing Magic from the 22nd Century!",
+  "Your Robotic Cat Best Friend!",
+  "Adventures with Doraemon!",
+];
+let currentStr = 0, currentChar = 0, deleting = false;
+const typingEl = document.getElementById('typing-text');
+function typeLoop() {
+  const target = typingStrings[currentStr];
+  if (!deleting && currentChar < target.length) {
+    typingEl.textContent = target.slice(0, ++currentChar);
+    setTimeout(typeLoop, 80);
+  } else if (!deleting && currentChar === target.length) {
+    setTimeout(() => { deleting = true; typeLoop(); }, 2000);
+  } else if (deleting && currentChar > 0) {
+    typingEl.textContent = target.slice(0, --currentChar);
+    setTimeout(typeLoop, 40);
+  } else {
+    deleting = false;
+    currentStr = (currentStr + 1) % typingStrings.length;
+    setTimeout(typeLoop, 300);
+  }
+}
+typeLoop();
+
+// ===== PARTICLE ANIMATION =====
+(function() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let mouse = { x: -1000, y: -1000 };
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+  const colors = ['rgba(0,200,255,','rgba(0,160,230,','rgba(100,220,255,','rgba(255,255,255,','rgba(255,200,50,','rgba(255,100,120,'];
+
+  function mkP() {
+    const types = ['circle','star','ring'];
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6 - 0.3,
+      r: Math.random() * 3 + 0.5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: Math.random() * 0.7 + 0.1,
+      life: 0,
+      maxLife: Math.random() * 200 + 100,
+      type: types[Math.floor(Math.random() * types.length)]
+    };
+  }
+
+  for (let i = 0; i < 120; i++) {
+    const p = mkP();
+    p.life = Math.random() * p.maxLife;
+    particles.push(p);
+  }
+
+  function drawStar(cx, cy, r) {
+    const spikes = 5, step = Math.PI / spikes;
+    let rot = Math.PI / 2 * 3;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    for (let i = 0; i < spikes; i++) {
+      ctx.lineTo(cx + Math.cos(rot) * r, cy + Math.sin(rot) * r); rot += step;
+      ctx.lineTo(cx + Math.cos(rot) * r * 0.4, cy + Math.sin(rot) * r * 0.4); rot += step;
+    }
+    ctx.lineTo(cx, cy - r);
+    ctx.closePath();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Connections
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 100) {
+          const a = (1 - dist / 100) * 0.15;
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(0,160,230,${a})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    particles = particles.map(p => {
+      p.life++;
+      if (p.life > p.maxLife) return mkP();
+
+      // Mouse repulsion
+      const dx = p.x - mouse.x;
+      const dy = p.y - mouse.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 80) {
+        const f = (80 - dist) / 80;
+        p.vx += (dx / dist) * f * 0.3;
+        p.vy += (dy / dist) * f * 0.3;
+      }
+
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= 0.99; p.vy *= 0.99;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+
+      const lr = p.life / p.maxLife;
+      const a = lr < 0.1 ? p.alpha * (lr / 0.1) : lr > 0.8 ? p.alpha * ((1 - lr) / 0.2) : p.alpha;
+
+      ctx.save();
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2);
+      g.addColorStop(0, p.color + a + ')');
+      g.addColorStop(1, p.color + '0)');
+
+      if (p.type === 'circle') {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = g; ctx.fill();
+      } else if (p.type === 'star') {
+        drawStar(p.x, p.y, p.r * 2);
+        ctx.fillStyle = g; ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.strokeStyle = p.color + a + ')'; ctx.lineWidth = 0.8; ctx.stroke();
+      }
+      ctx.restore();
+      return p;
+    });
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// ===== INTERSECTION OBSERVER for scroll animations =====
+const observeEls = document.querySelectorAll('[data-animate]');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.animationPlayState = 'running'; e.target.classList.add('revealed'); }
+  });
+}, { threshold: 0.1 });
+observeEls.forEach(el => io.observe(el));
+
+// ===== GADGETS DATA =====
+const gadgets = [
+  { name: "Anywhere Door", nameJp: "どこでもドア", icon: "🚪", grad: "linear-gradient(135deg,#7c3aed,#312e81)", glow: "rgba(120,0,255,0.5)", desc: "A magical pink door that transports you to any location you desire, instantly!", power: 100 },
+  { name: "Take-copter", nameJp: "タケコプター", icon: "🚁", grad: "linear-gradient(135deg,#d97706,#c2410c)", glow: "rgba(255,180,0,0.5)", desc: "A small bamboo propeller worn on the head, enabling free-flight through the skies.", power: 95 },
+  { name: "Small Light", nameJp: "スモールライト", icon: "🔦", grad: "linear-gradient(135deg,#059669,#0f766e)", glow: "rgba(0,220,130,0.5)", desc: "A flashlight that can shrink anything to a tiny size when its beam hits an object.", power: 90 },
+  { name: "Memory Bread", nameJp: "暗記パン", icon: "🍞", grad: "linear-gradient(135deg,#d97706,#a16207)", glow: "rgba(255,200,50,0.5)", desc: "Press this bread onto any text to memorize it instantly after eating the bread!", power: 85 },
+  { name: "Time Furoshiki", nameJp: "タイムふろしき", icon: "🎁", grad: "linear-gradient(135deg,#ec4899,#be123c)", glow: "rgba(255,80,120,0.5)", desc: "A magical cloth that can travel through time, aging or restoring any object.", power: 88 },
+  { name: "Translation Konjac", nameJp: "ほんやくこんにゃく", icon: "💬", grad: "linear-gradient(135deg,#0891b2,#1d4ed8)", glow: "rgba(0,200,255,0.5)", desc: "Eat this and you can understand and speak any language, even animal speech!", power: 80 },
+];
+
+const gadgetsGrid = document.getElementById('gadgets-grid');
+gadgets.forEach((g, i) => {
+  const card = document.createElement('div');
+  card.className = 'gadget-card glass-card';
+  card.style.cssText = `animation: fadeSlideUp 0.6s ease both; animation-delay: ${i * 0.1}s;`;
+  card.innerHTML = `
+    <div class="gadget-dot"></div>
+    <div class="gadget-icon-box" style="background:${g.grad};box-shadow:0 8px 24px ${g.glow}">${g.icon}</div>
+    <div class="gadget-name">${g.name}</div>
+    <div class="gadget-name-jp">${g.nameJp}</div>
+    <div class="gadget-desc">${g.desc}</div>
+    <div class="power-label"><span>Power Level</span><span>${g.power}%</span></div>
+    <div class="power-track"><div class="power-bar" style="background:${g.grad};width:0%;transition:width 1.2s ease ${i*0.1+0.4}s" data-width="${g.power}"></div></div>
+  `;
+  gadgetsGrid.appendChild(card);
+});
+
+// Animate power bars on scroll
+const powerBarObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-width]').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+powerBarObserver.observe(gadgetsGrid);
+
+// ===== FRIENDS DATA =====
+const friends = [
+  { name: "Nobita Nobi", nameJp: "野比のび太", role: "Best Friend", emoji: "👦", grad: "linear-gradient(135deg,#f59e0b,#ea580c)", glow: "rgba(255,180,0,0.5)", desc: "A lazy but kind-hearted boy who is Doraemon's best friend. Despite his poor grades, his big heart makes him special.", traits: ["Kind","Optimistic","Lazy","Caring"] },
+  { name: "Shizuka Minamoto", nameJp: "源静香", role: "Kind Friend", emoji: "👧", grad: "linear-gradient(135deg,#ec4899,#f43f5e)", glow: "rgba(255,100,150,0.5)", desc: "A smart and gentle girl who is loved by everyone. She's Nobita's closest female friend and loves playing violin.", traits: ["Smart","Gentle","Musical","Kind"] },
+  { name: "Takeshi Goda", nameJp: "剛田武 (ジャイアン)", role: "Giant", emoji: "💪", grad: "linear-gradient(135deg,#ef4444,#ea580c)", glow: "rgba(255,80,50,0.5)", desc: 'Known as "Giant", he is big, boisterous and bossy. But beneath his rough exterior hides a loyal friend.', traits: ["Strong","Loyal","Loud","Leader"] },
+  { name: "Suneo Honekawa", nameJp: "骨川スネ夫", role: "Rich Kid", emoji: "🤵", grad: "linear-gradient(135deg,#10b981,#0d9488)", glow: "rgba(0,200,150,0.5)", desc: "A sly, rich kid who often brags about his wealth. Despite his flaws, he's part of the gang.", traits: ["Rich","Clever","Stylish","Witty"] },
+];
+
+const friendsGrid = document.getElementById('friends-grid');
+friends.forEach((f, i) => {
+  const card = document.createElement('div');
+  card.className = 'friend-card glass-card';
+  card.style.cssText = `animation: fadeSlideUp 0.6s ease both; animation-delay: ${i * 0.15}s;`;
+  card.innerHTML = `
+    <div class="friend-avatar" style="background:${f.grad};box-shadow:0 8px 24px ${f.glow}">${f.emoji}</div>
+    <div class="friend-info">
+      <div class="friend-header">
+        <div>
+          <div class="friend-name">${f.name}</div>
+          <div class="friend-name-jp">${f.nameJp}</div>
+        </div>
+        <span class="friend-role" style="background:${f.grad}">${f.role}</span>
+      </div>
+      <div class="friend-desc">${f.desc}</div>
+      <div class="traits">${f.traits.map(t => `<span class="trait">${t}</span>`).join('')}</div>
+    </div>
+  `;
+  friendsGrid.appendChild(card);
+});
+
+// ===== GALLERY DATA =====
+const galleryItems = [
+  { title: "Adventures in Time", emoji: "⏰", desc: "Exploring past and future with the Time Machine", grad: "linear-gradient(135deg,#7c3aed,#1d4ed8)", glow: "rgba(100,50,255,0.4)", tags: ["Time Travel","Adventure"] },
+  { title: "Anywhere Door Magic", emoji: "🚪", desc: "Teleporting to any corner of the world", grad: "linear-gradient(135deg,#ec4899,#7c3aed)", glow: "rgba(200,50,200,0.4)", tags: ["Teleport","Magic"] },
+  { title: "Sky Adventures", emoji: "✈️", desc: "Flying high with the Take-copter above the clouds", grad: "linear-gradient(135deg,#0891b2,#1d4ed8)", glow: "rgba(0,180,255,0.4)", tags: ["Flight","Adventure"] },
+  { title: "Undersea World", emoji: "🐋", desc: "Diving deep into the ocean with breathing tools", grad: "linear-gradient(135deg,#0d9488,#0891b2)", glow: "rgba(0,200,180,0.4)", tags: ["Ocean","Science"] },
+  { title: "Mini World", emoji: "🔬", desc: "Shrinking down to explore a tiny world", grad: "linear-gradient(135deg,#059669,#047857)", glow: "rgba(0,200,100,0.4)", tags: ["Small Light","Science"] },
+  { title: "Friend Forever", emoji: "💙", desc: "The bond between Doraemon and Nobita", grad: "linear-gradient(135deg,#3b82f6,#4f46e5)", glow: "rgba(50,100,255,0.4)", tags: ["Friendship","Magic"] },
+];
+
+let currentFilter = 'All';
+
+function renderGallery(filter) {
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = '';
+  galleryItems.filter(g => filter === 'All' || g.tags.some(t => t.toLowerCase().includes(filter.toLowerCase()))).forEach((g, i) => {
+    const card = document.createElement('div');
+    card.className = 'gallery-card glass-card';
+    card.style.cssText = `animation: fadeSlideUp 0.5s ease both; animation-delay: ${i * 0.1}s;`;
+    card.innerHTML = `
+      <div class="gallery-img" style="background:${g.grad}">
+        <div class="gallery-shimmer"></div>
+        <span class="gallery-emoji">${g.emoji}</span>
+      </div>
+      <div class="gallery-info">
+        <div class="gallery-title">${g.title}</div>
+        <div class="gallery-desc">${g.desc}</div>
+        <div class="gallery-tags">${g.tags.map(t => `<span class="gallery-tag">#${t}</span>`).join('')}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterGallery(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.className = 'filter-btn inactive';
+  });
+  btn.className = 'filter-btn active btn-primary';
+  renderGallery(filter);
+}
+
+renderGallery('All');
+
+// ===== CONTACT FORM =====
+function handleSubmit(e) {
+  e.preventDefault();
+  const wrapper = document.getElementById('contact-form-wrapper');
+  wrapper.innerHTML = `
+    <div class="form-success glass-strong">
+      <div class="form-success-icon">🎉</div>
+      <h3>Message Sent!</h3>
+      <p>Doraemon will deliver it through the Anywhere Door!</p>
+    </div>
+  `;
+  setTimeout(() => {
+    wrapper.innerHTML = `
+      <form class="contact-form glass-strong" onsubmit="handleSubmit(event)">
+        <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" placeholder="Nobita Nobi" required /></div>
+        <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="nobita@doraemon.world" required /></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Share your favorite Doraemon gadget wish..." required></textarea></div>
+        <button type="submit" class="form-submit btn-primary">Send Message 🚀</button>
+      </form>
+    `;
+  }, 3000);
+}
+
+// ===== RIPPLE EFFECT ON BUTTONS =====
+document.querySelectorAll('.btn-primary').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const ripple = document.createElement('span');
+    const rect = this.getBoundingClientRect();
+    ripple.style.cssText = `
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.35);
+      width:100px;height:100px;
+      margin-top:-50px;margin-left:-50px;
+      top:${e.clientY - rect.top}px;
+      left:${e.clientX - rect.left}px;
+      animation: ripple 0.6s linear;
+      pointer-events:none;
+    `;
+    this.style.position = 'relative';
+    this.style.overflow = 'hidden';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+</script>
+</body>
+</html>
